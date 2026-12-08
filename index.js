@@ -126,3 +126,21 @@ resetBtn.addEventListener("click", () => {
       .catch(err => console.error(err));
   });
 });
+
+
+//JS For changing the border radius of the image on scroll
+const img = document.querySelector('.my_img');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            img.classList.add('scrolled');
+        } else {
+            console.log("do nothing")
+        }
+    });
+}, {
+    threshold: 0.5
+});
+
+observer.observe(img);
